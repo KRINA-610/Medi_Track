@@ -2,6 +2,15 @@
 
 **MediTrack** is a full-stack medicine tracking and reminder system that helps doctors and patients manage medicines, appointments, and medication reminders.
 
+## 🌐 Live Demo
+
+
+
+🚀 [**Visit MediTrack – Live Website**](https://medi-track-frontend-ihny.onrender.com)
+
+🔗 [**Backend API**](https://medi-track-l5gw.onrender.com/)
+
+
 ## 🚀 Features
 
 * 👨‍⚕️ Doctor & Patient authentication
