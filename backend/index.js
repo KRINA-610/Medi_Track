@@ -6,7 +6,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
 const connection = require("./db");
-const auth = require("./middleware/auth"); // ✅ Import
+const auth = require("./Middleware/auth"); // ✅ Import
 
 // Routes
 const userRoutes = require("./routes/users");
