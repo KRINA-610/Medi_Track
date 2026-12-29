@@ -17,7 +17,7 @@ const mediDelete = require("./routes/delete");
 const mediEdit = require("./routes/editmedi");
 const userEdit = require("./routes/useredit");
 const appointmentRoutes = require("./routes/appointments");
-const medicineAiRoutes = require("./routes/medicineAi");
+const medicineAiRoutes = require("./routes/medicineAI");
 
 // Database
 connection();
