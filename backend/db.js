@@ -1,15 +1,10 @@
 const mongoose = require("mongoose");
 
-module.exports = () => {
-	const connectionParams = {
-		useNewUrlParser: true,
-		useUnifiedTopology: true,
-	};
+module.exports = async () => {
 	try {
-		mongoose.connect('mongodb://127.0.0.1:27017/meditrack', connectionParams);
-		console.log("Connected to database successfully");
+		await mongoose.connect(process.env.MONGODB_URI);
+		console.log("Connected to MongoDB Atlas successfully");
 	} catch (error) {
-		console.log(error);
-		console.log("Could not connect database!");
+		console.error("MongoDB connection failed:", error.message);
 	}
 };
