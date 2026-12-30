@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/axios";
@@ -44,11 +45,15 @@ const AddMedicine = () => {
             // Get logged-in user from AuthContext
             let loggedInUser = user;
 
-            // If AuthContext user is null, get user from localStorage
+            // Safely read user from localStorage if needed
             if (!loggedInUser) {
                 const storedUser = localStorage.getItem("user");
 
-                if (storedUser) {
+                if (
+                    storedUser &&
+                    storedUser !== "undefined" &&
+                    storedUser !== "null"
+                ) {
                     try {
                         loggedInUser = JSON.parse(storedUser);
                     } catch (parseError) {
@@ -56,6 +61,9 @@ const AddMedicine = () => {
                             "Error reading stored user:",
                             parseError
                         );
+
+                        localStorage.removeItem("user");
+                        loggedInUser = null;
                     }
                 }
             }
@@ -131,7 +139,7 @@ const AddMedicine = () => {
                 .pulse-ring { animation: ringPulse 2.4s ease-out infinite; }
             `}</style>
 
-            {/* Left info panel — kept compact so it never needs to scroll */}
+            {/* Left info panel */}
             <div className="hidden lg:flex lg:col-span-2 flex-col bg-[#0d3b36] px-10 py-8 text-white relative overflow-hidden">
                 <div className="flex items-center justify-between relative z-10">
                     <div className="flex items-center gap-2.5">
@@ -157,7 +165,6 @@ const AddMedicine = () => {
                     </button>
                 </div>
 
-                {/* Doctor + prescription illustration, sized to keep the panel short */}
                 <div className="relative flex items-center justify-center mt-4 mb-2">
                     <svg viewBox="0 0 300 190" className="w-full max-w-[220px] relative z-10" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="60" cy="48" r="24" fill="#ffffff" fillOpacity="0.08" />
@@ -180,6 +187,7 @@ const AddMedicine = () => {
                             <path d="M12 12l6-6" />
                         </svg>
                     </span>
+
                     <span className="float-slower absolute bottom-0 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 backdrop-blur text-white shadow-lg z-20">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-3.5 w-3.5">
                             <circle cx="12" cy="13" r="7" />
@@ -231,6 +239,7 @@ const AddMedicine = () => {
                     <p className="text-[11px] font-bold tracking-[0.15em] text-[#0d3b36]">
                         NEW PRESCRIPTION
                     </p>
+
                     <h2 className="mt-1 mb-5 text-2xl font-extrabold text-[#151310]">
                         Add medicine
                     </h2>
@@ -238,6 +247,7 @@ const AddMedicine = () => {
                     {error && (
                         <p className="text-red-600 text-sm mb-4 text-center">{error}</p>
                     )}
+
                     {success && (
                         <p className="text-[#0f6e56] text-sm mb-4 text-center">{success}</p>
                     )}
@@ -255,6 +265,7 @@ const AddMedicine = () => {
                                 className="mt-1 w-full rounded-full border border-[#e4dfd2] bg-[#faf8f3] px-4 py-2.5 text-sm placeholder:text-[#a8a191] focus:outline-none focus:ring-2 focus:ring-[#0d3b36]/30"
                             />
                         </div>
+
                         <div>
                             <label className="text-sm font-medium text-[#151310]">Dosage</label>
                             <input
@@ -281,6 +292,7 @@ const AddMedicine = () => {
                                 className="mt-1 w-full rounded-full border border-[#e4dfd2] bg-[#faf8f3] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d3b36]/30"
                             />
                         </div>
+
                         <div>
                             <label className="text-sm font-medium text-[#151310]">Frequency</label>
                             <select
@@ -309,6 +321,7 @@ const AddMedicine = () => {
                                 className="mt-1 w-full rounded-full border border-[#e4dfd2] bg-[#faf8f3] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0d3b36]/30"
                             />
                         </div>
+
                         <div>
                             <label className="text-sm font-medium text-[#151310]">End date</label>
                             <input
