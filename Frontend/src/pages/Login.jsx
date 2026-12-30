@@ -1,16 +1,24 @@
+
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
-    const [formData, setFormData] = useState({ email: "", password: "" });
+    const [formData, setFormData] = useState({
+        email: "",
+        password: ""
+    });
+
     const [error, setError] = useState("");
     const navigate = useNavigate();
     const { login } = useAuth();
 
     const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
     };
 
     const handleSubmit = async (e) => {
@@ -19,7 +27,9 @@ const Login = () => {
 
         try {
             const res = await api.post("/auth", formData);
+
             console.log("LOGIN RESPONSE:", res.data);
+
             login(res.data.user, res.data.data);
 
             if (res.data.user.role === "doctor") {
@@ -27,16 +37,26 @@ const Login = () => {
             } else {
                 navigate("/patient-dashboard");
             }
+
         } catch (err) {
-            console.log("FULL ERROR:", err.response);
-            setError(err.response?.data?.message || "Failed to add medicine");
+            console.log(
+                "LOGIN ERROR:",
+                err.response?.data || err.message
+            );
+
+            setError(
+                err.response?.data?.message ||
+                "Login failed. Please try again."
+            );
         }
     };
 
     return (
         <div className="min-h-screen grid lg:grid-cols-5 bg-[#f5f1e8]">
-            {/* Left brand panel - narrower, with illustration */}
+
+            {/* Left Brand Panel */}
             <div className="hidden lg:flex lg:col-span-2 flex-col justify-between bg-[#0d3b36] px-10 py-10 text-white">
+
                 <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
@@ -46,7 +66,10 @@ const Login = () => {
                             <circle cx="19" cy="8" r="2" />
                         </svg>
                     </span>
-                    <span className="text-2xl font-extrabold tracking-tight">MediTrack</span>
+
+                    <span className="text-2xl font-extrabold tracking-tight">
+                        MediTrack
+                    </span>
                 </div>
 
                 {/* Illustration */}
@@ -64,9 +87,11 @@ const Login = () => {
                     <p className="text-xs font-bold tracking-[0.15em] text-[#9fd8c6]">
                         CARE, ORGANIZED
                     </p>
+
                     <h2 className="mt-2 text-2xl font-extrabold leading-tight">
                         Every prescription, appointment and record in one calm place.
                     </h2>
+
                     <p className="mt-3 text-sm text-white/70">
                         MediTrack keeps patients and doctors on the same page.
                     </p>
@@ -81,9 +106,11 @@ const Login = () => {
                 </p>
             </div>
 
-            {/* Right form panel */}
+            {/* Right Form Panel */}
             <div className="lg:col-span-3 flex items-center justify-center px-6 py-10">
+
                 <div className="w-full max-w-sm">
+
                     <div className="mb-6 flex items-center justify-between lg:hidden">
                         <span className="flex items-center gap-2">
                             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0d3b36] text-white">
@@ -94,6 +121,7 @@ const Login = () => {
                                     <circle cx="19" cy="8" r="2" />
                                 </svg>
                             </span>
+
                             <span className="text-2xl font-extrabold tracking-tight text-[#0d3b36]">
                                 MediTrack
                             </span>
@@ -103,21 +131,27 @@ const Login = () => {
                     <p className="text-[11px] font-bold tracking-[0.15em] text-[#0d3b36]">
                         WELCOME BACK
                     </p>
+
                     <h1 className="mt-1 text-3xl font-extrabold leading-tight text-[#151310]">
                         Log in to your care space.
                     </h1>
+
                     <p className="mt-1.5 text-sm text-[#6b6558]">
                         Enter your details to continue.
                     </p>
 
                     <form onSubmit={handleSubmit} className="mt-6 rounded-2xl border border-[#e4dfd2] bg-white p-6 shadow-sm">
+
                         {error && (
-                            <p className="mb-3 text-sm text-red-600">{error}</p>
+                            <p className="mb-3 text-sm text-red-600">
+                                {error}
+                            </p>
                         )}
 
                         <label className="text-sm font-medium text-[#151310]">
                             Email address
                         </label>
+
                         <input
                             type="email"
                             name="email"
@@ -132,15 +166,18 @@ const Login = () => {
                             <label className="text-sm font-medium text-[#151310]">
                                 Password
                             </label>
+
                             <span className="text-xs font-semibold text-[#0d3b36] cursor-pointer">
                                 Forgot password?
                             </span>
                         </div>
+
                         <div className="relative mt-1 mb-5">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a8a191]">
                                 <rect x="4" y="10" width="16" height="10" rx="2" />
                                 <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                             </svg>
+
                             <input
                                 type="password"
                                 name="password"
@@ -157,10 +194,12 @@ const Login = () => {
                             className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0d3b36] py-3 text-sm font-semibold text-white transition hover:bg-[#0a2e2a]"
                         >
                             Log in
+
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                                 <path d="M5 12h14M13 5l7 7-7 7" />
                             </svg>
                         </button>
+
                     </form>
 
                     <p className="mt-5 text-center text-sm text-[#6b6558]">
@@ -177,6 +216,7 @@ const Login = () => {
                         </svg>
                         Your care information is treated with respect and privacy.
                     </p>
+
                 </div>
             </div>
         </div>
