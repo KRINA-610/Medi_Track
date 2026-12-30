@@ -1,3 +1,4 @@
+
 const router = require("express").Router();
 const { User } = require("../models/user");
 const bcrypt = require("bcrypt");
@@ -8,9 +9,9 @@ router.post("/", async (req, res) => {
 		const { error } = validate(req.body);
 
 		if (error) {
-			return res
-				.status(400)
-				.send({ message: error.details[0].message });
+			return res.status(400).send({
+				message: error.details[0].message,
+			});
 		}
 
 		const user = await User.findOne({
@@ -18,11 +19,9 @@ router.post("/", async (req, res) => {
 		});
 
 		if (!user) {
-			return res
-				.status(401)
-				.send({
-					message: "Invalid Email or Password",
-				});
+			return res.status(401).send({
+				message: "Invalid Email or Password",
+			});
 		}
 
 		const validPassword = await bcrypt.compare(
@@ -31,11 +30,9 @@ router.post("/", async (req, res) => {
 		);
 
 		if (!validPassword) {
-			return res
-				.status(401)
-				.send({
-					message: "Invalid Email or Password",
-				});
+			return res.status(401).send({
+				message: "Invalid Email or Password",
+			});
 		}
 
 		const token = user.generateAuthToken();
@@ -53,10 +50,10 @@ router.post("/", async (req, res) => {
 		});
 
 	} catch (error) {
-		console.log(error);
+		console.error("LOGIN ERROR:", error);
 
-		res.status(500).send({
-			message: "Internal Server Error",
+		return res.status(500).send({
+			message: error.message || "Internal Server Error",
 		});
 	}
 });
